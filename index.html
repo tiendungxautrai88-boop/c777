@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 Linh Thú Hoàng Đạo (1:1 • Loop 3s)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg-page: #07080d;
+  --bg-surface: #10131d;
+  --bg-stage: #090b12;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f3f5fa;
+  --text-muted: #98a2b3;
+  --accent: #f5b942;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top, #131829 0%, var(--bg-page) 60%);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.topbar {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 24px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffd479, #f59e0b);
+  color: #11131a;
+  font-weight: 700;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25);
+}
+
+.brand h1 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.subtitle code {
+  font-family: "JetBrains Mono", monospace;
+  color: #ffd479;
+  background: rgba(255, 212, 121, 0.1);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: #ffd479;
+  color: #11131a;
+  border-color: transparent;
+}
+
+.btn-primary:hover {
+  background: #ffe09e;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 24px 48px;
+}
+
+.toolbar {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4px 24px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.tab.active {
+  background: rgba(255, 212, 121, 0.16);
+  border-color: rgba(255, 212, 121, 0.45);
+  color: #ffd479;
+}
+
+.loop-status {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.stage-wrap {
+  cursor: zoom-in;
+}
+
+.stage-wrap:focus-visible {
+  outline: 2px solid #ffd479;
+  outline-offset: -2px;
+}
+
+.group-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 212, 121, 0.12);
+  color: #ffd479;
+}
+
+.group-pill.helium {
+  background: rgba(147, 197, 253, 0.14);
+  color: #93c5fd;
+}
+
+.group-pill.neon {
+  background: rgba(196, 181, 253, 0.14);
+  color: #c4b5fd;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 12, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(860px, 100%);
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(260px, 420px) 1fr;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
+}
+
+.modal-stage {
+  border-bottom: none;
+  border-right: 1px solid var(--border);
+  cursor: default;
+}
+
+.modal-svg-wrap {
+  width: 100%;
+  height: 100%;
+}
+
+.modal-info {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-header h2 {
+  font-size: 20px;
+  margin-top: 6px;
+}
+
+.btn-icon {
+  padding: 6px 10px;
+}
+
+.modal-prompt {
+  max-height: 160px;
+  font-size: 12px;
+}
+
+.modal-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .modal-dialog {
+    grid-template-columns: 1fr;
+  }
+  .modal-stage {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.stage-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at center, #141928 0%, var(--bg-stage) 75%);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.stage-wrap.checkerboard {
+  background-color: #12151f;
+  background-image:
+    linear-gradient(45deg, #1a1e2c 25%, transparent 25%),
+    linear-gradient(-45deg, #1a1e2c 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1a1e2c 75%),
+    linear-gradient(-45deg, transparent 75%, #1a1e2c 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+.stage-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  backdrop-filter: blur(6px);
+}
+
+.loop-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 3;
+}
+
+.loop-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffd479, #ff7eb6);
+  animation: loopProgress 3s linear infinite;
+}
+
+@keyframes loopProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.paused .loop-bar-fill,
+.paused svg * {
+  animation-play-state: paused !important;
+}
+
+.card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-title h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+.action-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.prompt-box {
+  margin-top: auto;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: #cbd5e1;
+  max-height: 86px;
+  overflow-y: auto;
+}
+
+.copy-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #ffd479;
+  color: #11131a;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= 3-SECOND LOOPING MASCOT ANIMATIONS ================= */
+.mascot-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 01. Bạch Dương — Cừu lửa */
+.ram-body {
+  transform-origin: 150px 185px;
+  animation: ramLeap 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.ram-fire-ring {
+  transform-origin: 150px 160px;
+  animation: fireRing 3s ease-out infinite;
+}
+.ram-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkRise 3s ease-out infinite;
+}
+.ram-spark.s2 { animation-delay: 0.4s; }
+.ram-spark.s3 { animation-delay: 0.9s; }
+.ram-spark.s4 { animation-delay: 1.5s; }
+
+@keyframes ramLeap {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  20% { transform: translate(-6px, 8px) rotate(-6deg) scale(1.04, 0.95); }
+  45% { transform: translate(12px, -22px) rotate(10deg) scale(0.98, 1.05); }
+  65% { transform: translate(18px, -8px) rotate(14deg) scale(1.02); }
+  85% { transform: translate(0, 4px) rotate(0deg) scale(1.03, 0.97); }
+}
+
+@keyframes fireRing {
+  0%, 35% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(0.95); opacity: 0.9; }
+  85% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(0.5); opacity: 0; }
+}
+
+@keyframes sparkRise {
+  0% { transform: translateY(15px) scale(0.4); opacity: 0; }
+  45% { opacity: 1; }
+  90% { transform: translateY(-55px) scale(1.1); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 02. Kim Ngưu — Bò vòng hoa */
+.cow-body {
+  transform-origin: 150px 195px;
+  animation: cowStomp 3s ease-in-out infinite;
+}
+.cow-halo {
+  transform-origin: 150px 150px;
+  animation: haloPulse 3s ease-in-out infinite;
+}
+.petal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: petalBurst 3s ease-out infinite;
+}
+.petal.p2 { animation-delay: 0.2s; }
+.petal.p3 { animation-delay: 0.45s; }
+.petal.p4 { animation-delay: 0.7s; }
+
+@keyframes cowStomp {
+  0%, 100% { transform: translateY(0) scale(1); }
+  22% { transform: translateY(-10px) scale(0.98, 1.03); }
+  38% { transform: translateY(6px) scale(1.05, 0.94); }
+  55% { transform: translateY(0) scale(1); }
+}
+
+@keyframes haloPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.35; }
+  40% { transform: scale(1.12); opacity: 0.85; }
+}
+
+@keyframes petalBurst {
+  0%, 30% { transform: translate(0, 10px) rotate(0deg) scale(0.4); opacity: 0; }
+  45% { opacity: 1; }
+  90% { transform: translate(var(--tx, 20px), -65px) rotate(140deg) scale(1); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 03. Song Tử — Cặp cáo xanh */
+.fox-left {
+  transform-origin: 110px 185px;
+  animation: foxLeftLeap 3s ease-in-out infinite;
+}
+.fox-right {
+  transform-origin: 190px 185px;
+  animation: foxRightLeap 3s ease-in-out infinite;
+}
+.gemini-star {
+  transform-origin: 150px 115px;
+  animation: starBurst 3s ease-in-out infinite;
+}
+
+@keyframes foxLeftLeap {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-10px, 6px) rotate(-6deg); }
+  50% { transform: translate(18px, -24px) rotate(10deg); }
+  75% { transform: translate(0, 2px) rotate(0deg); }
+}
+
+@keyframes foxRightLeap {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(10px, 6px) rotate(6deg); }
+  50% { transform: translate(-18px, -24px) rotate(-10deg); }
+  75% { transform: translate(0, 2px) rotate(0deg); }
+}
+
+@keyframes starBurst {
+  0%, 35% { transform: scale(0.75) rotate(0deg); opacity: 0.6; }
+  50% { transform: scale(1.35) rotate(36deg); opacity: 1; }
+  85% { transform: scale(0.85) rotate(72deg); opacity: 0.7; }
+  100% { transform: scale(0.75) rotate(72deg); opacity: 0.6; }
+}
+
+/* 04. Cự Giải — Cua vỏ trăng */
+.crab-body {
+  transform-origin: 150px 185px;
+  animation: crabRaise 3s ease-in-out infinite;
+}
+.crab-moon {
+  transform-origin: 150px 158px;
+  animation: moonGlow 3s ease-in-out infinite;
+}
+.bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubbleFloat 3s ease-out infinite;
+}
+.bubble.b2 { animation-delay: 0.5s; }
+.bubble.b3 { animation-delay: 1.1s; }
+.bubble.b4 { animation-delay: 1.7s; }
+
+@keyframes crabRaise {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-10px) scale(1.03); }
+  65% { transform: translateY(-6px) scale(1.01); }
+}
+
+@keyframes moonGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px #e2e8f0); opacity: 0.8; }
+  45% { filter: drop-shadow(0 0 16px #ffffff); opacity: 1; }
+}
+
+@keyframes bubbleFloat {
+  0% { transform: translateY(12px) scale(0.5); opacity: 0; }
+  30% { opacity: 0.9; }
+  90% { transform: translateY(-75px) scale(1.15); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 05. Sư Tử — Sư tử vương miện */
+.lion-sun {
+  transform-origin: 150px 150px;
+  animation: sunFlare 3s ease-in-out infinite;
+}
+.lion-body {
+  transform-origin: 150px 190px;
+  animation: lionRoar 3s ease-in-out infinite;
+}
+.lion-paw {
+  transform-origin: 184px 180px;
+  animation: pawWave 3s ease-in-out infinite;
+}
+@keyframes sunFlare {
+  0%, 100% { transform: rotate(0deg) scale(0.9); opacity: 0.55; }
+  45% { transform: rotate(22deg) scale(1.15); opacity: 1; }
+}
+@keyframes lionRoar {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-8px) scale(1.04); }
+  65% { transform: translateY(2px) scale(0.99); }
+}
+@keyframes pawWave {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-28deg); }
+  50% { transform: rotate(-8deg); }
+  70% { transform: rotate(-24deg); }
+}
+
+/* 06. Xử Nữ — Hươu trắng */
+.fawn-body {
+  transform-origin: 150px 200px;
+  animation: fawnBow 3s ease-in-out infinite;
+}
+.wheat-left {
+  transform-origin: 90px 210px;
+  animation: wheatSway 3s ease-in-out infinite;
+}
+.wheat-right {
+  transform-origin: 210px 210px;
+  animation: wheatSwayR 3s ease-in-out infinite;
+}
+.virgo-dust {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dustRise 3s ease-out infinite;
+}
+.virgo-dust.d2 { animation-delay: 0.5s; }
+.virgo-dust.d3 { animation-delay: 1.1s; }
+@keyframes fawnBow {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  40%, 60% { transform: rotate(8deg) translateY(6px); }
+}
+@keyframes wheatSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg); }
+}
+@keyframes wheatSwayR {
+  0%, 100% { transform: rotate(6deg); }
+  50% { transform: rotate(-8deg); }
+}
+@keyframes dustRise {
+  0% { transform: translateY(10px) scale(0.5); opacity: 0; }
+  40% { opacity: 1; }
+  90% { transform: translateY(-60px) scale(1.1); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 07. Thiên Bình — Bồ câu mang cân */
+.dove-body {
+  transform-origin: 150px 130px;
+  animation: doveFloat 3s ease-in-out infinite;
+}
+.wing-l {
+  transform-origin: 128px 130px;
+  animation: flapL 1.5s ease-in-out infinite;
+}
+.wing-r {
+  transform-origin: 172px 130px;
+  animation: flapR 1.5s ease-in-out infinite;
+}
+.scale-beam {
+  transform-origin: 150px 175px;
+  animation: scaleTip 3s ease-in-out infinite;
+}
+@keyframes doveFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes flapL {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(16deg); }
+}
+@keyframes flapR {
+  0%, 100% { transform: rotate(14deg); }
+  50% { transform: rotate(-16deg); }
+}
+@keyframes scaleTip {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  50% { transform: rotate(10deg); }
+  72% { transform: rotate(0deg); }
+}
+
+/* 08. Bọ Cạp — Bọ cạp đêm */
+.scorp-body {
+  transform-origin: 150px 190px;
+  animation: scorpPulse 3s ease-in-out infinite;
+}
+.scorp-tail {
+  transform-origin: 168px 176px;
+  animation: tailCurl 3s ease-in-out infinite;
+}
+.scorp-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkFlash 3s ease-out infinite;
+}
+.scorp-spark.sc2 { animation-delay: 0.35s; }
+.scorp-spark.sc3 { animation-delay: 0.7s; }
+@keyframes scorpPulse {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.04) translateY(-4px); }
+}
+@keyframes tailCurl {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(-18deg); }
+  65% { transform: rotate(6deg); }
+}
+@keyframes sparkFlash {
+  0%, 30% { transform: scale(0.3); opacity: 0; }
+  45% { transform: scale(1.3); opacity: 1; }
+  85% { transform: translateY(-40px) scale(0.8); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 09. Nhân Mã — Cung thủ */
+.sag-body {
+  transform-origin: 145px 195px;
+  animation: sagRear 3s ease-in-out infinite;
+}
+.sag-arrow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: arrowShoot 3s ease-out infinite;
+}
+@keyframes sagRear {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-10px) rotate(-10deg); }
+  55% { transform: translateY(-6px) rotate(-6deg); }
+}
+@keyframes arrowShoot {
+  0%, 35% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+  45% { opacity: 1; }
+  85% { transform: translate(62px, -62px) scale(1.1); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 10. Ma Kết — Dê biển */
+.cap-body {
+  transform-origin: 150px 185px;
+  animation: capSplash 3s ease-in-out infinite;
+}
+.cap-tail {
+  transform-origin: 166px 190px;
+  animation: tailFlick 3s ease-in-out infinite;
+}
+.cap-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dropBurst 3s ease-out infinite;
+}
+.cap-drop.cd2 { animation-delay: 0.3s; }
+.cap-drop.cd3 { animation-delay: 0.6s; }
+@keyframes capSplash {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-12px); }
+}
+@keyframes tailFlick {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-20deg); }
+  60% { transform: rotate(12deg); }
+}
+@keyframes dropBurst {
+  0%, 25% { transform: translateY(15px) scale(0.4); opacity: 0; }
+  45% { opacity: 1; }
+  90% { transform: translateY(-65px) scale(1.1); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 11. Bảo Bình — Mây giữ bình */
+.aqua-cloud {
+  transform-origin: 150px 140px;
+  animation: cloudFloat 3s ease-in-out infinite;
+}
+.aqua-jar {
+  transform-origin: 162px 158px;
+  animation: jarTilt 3s ease-in-out infinite;
+}
+.aqua-stream {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: streamSpiral 3s ease-out infinite;
+}
+.aqua-stream.as2 { animation-delay: 0.45s; }
+.aqua-stream.as3 { animation-delay: 0.9s; }
+@keyframes cloudFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes jarTilt {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(28deg); }
+}
+@keyframes streamSpiral {
+  0% { transform: translate(0, 10px) scale(0.5); opacity: 0; }
+  35% { opacity: 1; }
+  90% { transform: translate(26px, -68px) scale(1.15); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 12. Song Ngư — Cặp cá */
+.pisces-ring {
+  transform-origin: 150px 150px;
+  animation: fishOrbit 3s linear infinite;
+}
+.pisces-bubble {
+  transform-origin: 150px 150px;
+  animation: piscesGlow 3s ease-in-out infinite;
+}
+@keyframes fishOrbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes piscesGlow {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">12</div>
+      <div>
+        <h1>Bộ 12 Linh Thú Hoàng Đạo</h1>
+        <p class="subtitle">Quà tăng cấp • Tỉ lệ 1:1 • Loop mượt 3 giây • Ref: <code>5183.jpg</code></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="togglePlayBtn" class="btn btn-primary" type="button" title="Phím tắt: Space">
+        <span id="playIcon">❚❚</span>
+        <span id="playLabel">Tạm dừng</span>
+      </button>
+      <button id="syncLoopBtn" class="btn btn-ghost" type="button" title="Đưa toàn bộ animation về t = 0s">
+        ↻ Đồng bộ Loop
+      </button>
+      <button id="toggleBgBtn" class="btn btn-ghost" type="button">
+        Nền: Tối (Tách nền)
+      </button>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Lọc theo nhóm linh thú">
+    <div class="tabs" id="filterTabs">
+      <button class="tab active" type="button" data-group="all">Tất cả (12)</button>
+      <button class="tab" type="button" data-group="hyd">Hyd (01–04)</button>
+      <button class="tab" type="button" data-group="helium">Helium (05–08)</button>
+      <button class="tab" type="button" data-group="neon">Neon (09–12)</button>
+    </div>
+    <div class="loop-status" id="loopStatus">Đang chạy • Chu kỳ 3.0s đồng bộ</div>
+  </nav>
+
+  <main class="container">
+    <section class="grid" id="mascotGrid"></section>
+  </main>
+
+  <!-- Spotlight Modal (1:1 large preview) -->
+  <div id="spotlightModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-stage stage-wrap" id="modalStage">
+        <span class="stage-badge" id="modalBadge">1:1 • 3s Loop</span>
+        <div id="modalSvgWrap" class="modal-svg-wrap"></div>
+        <div class="loop-bar"><div class="loop-bar-fill"></div></div>
+      </div>
+      <div class="modal-info">
+        <div class="modal-header">
+          <div>
+            <span class="group-pill" id="modalGroup">Hyd</span>
+            <h2 id="modalTitle">Linh thú</h2>
+          </div>
+          <button id="closeModalBtn" class="btn btn-ghost btn-icon" type="button" aria-label="Đóng">✕</button>
+        </div>
+        <p id="modalAction" class="action-desc"></p>
+        <div id="modalPrompt" class="prompt-box modal-prompt"></div>
+        <div class="modal-actions">
+          <button id="modalCopyBtn" class="btn btn-primary" type="button">Sao chép Prompt</button>
+          <button id="modalSyncBtn" class="btn btn-ghost" type="button">↻ Đồng bộ lại</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Đã sao chép prompt!</div>
+
+  <script>
+const MASCOTS = [
+  {
+    id: "01",
+    name: "01. Bạch Dương — Cừu lửa",
+    tag: "1:1 • 3s Loop",
+    action: "Nhún chân húc sừng, bật nhảy làm bùng vòng lửa vàng và hạt sáng.",
+    prompt:
+      "Cute pastel watercolor chibi white ram with golden horns leaping forward, playful headbutt releasing a burst of warm golden flames and glowing level-up sparkles, swirling fire ring aura, celebratory rising light particles, soft storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffd166" stop-opacity="0.7" />
+            <stop offset="65%" stop-color="#f97316" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle class="ram-fire-ring" cx="150" cy="160" r="88" fill="none" stroke="#fbbf24" stroke-width="5" stroke-dasharray="18 10" />
+        <circle class="ram-fire-ring" cx="150" cy="160" r="70" fill="url(#fireGlow)" />
+        <g class="ram-body">
+          <!-- Body -->
+          <ellipse cx="150" cy="182" rx="44" ry="34" fill="#fffaf0" />
+          <circle cx="122" cy="174" r="16" fill="#fffaf0" />
+          <circle cx="178" cy="174" r="16" fill="#fffaf0" />
+          <!-- Legs -->
+          <rect x="126" y="204" width="10" height="22" rx="5" fill="#fde68a" />
+          <rect x="164" y="204" width="10" height="22" rx="5" fill="#fde68a" />
+          <!-- Head -->
+          <circle cx="150" cy="136" r="32" fill="#ffffff" />
+          <!-- Golden Horns -->
+          <path d="M122 124 C100 108, 102 82, 126 92 C134 96, 134 108, 126 112" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" />
+          <path d="M178 124 C200 108, 198 82, 174 92 C166 96, 166 108, 174 112" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round" />
+          <!-- Eyes & Blush -->
+          <circle cx="139" cy="136" r="4" fill="#1e293b" />
+          <circle cx="161" cy="136" r="4" fill="#1e293b" />
+          <ellipse cx="130" cy="144" rx="6" ry="3.5" fill="#fda4af" opacity="0.7" />
+          <ellipse cx="170" cy="144" rx="6" ry="3.5" fill="#fda4af" opacity="0.7" />
+          <path d="M145 145 Q150 150 155 145" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+        <!-- Sparks -->
+        <circle class="ram-spark s1" cx="95" cy="165" r="4" fill="#fde047" />
+        <circle class="ram-spark s2" cx="205" cy="160" r="5" fill="#fb923c" />
+        <circle class="ram-spark s3" cx="120" cy="120" r="3.5" fill="#fef08a" />
+        <circle class="ram-spark s4" cx="185" cy="125" r="4" fill="#fbbf24" />
+      </svg>
+    `,
+  },
+  {
+    id: "02",
+    name: "02. Kim Ngưu — Bò vòng hoa",
+    tag: "1:1 • 3s Loop",
+    action: "Dậm chân làm bung cánh hoa hồng và phấn sáng vàng bay lên.",
+    prompt:
+      "Cute pastel watercolor green-and-cream cow wearing a flower crown gently stomping the ground, triggering a blooming burst of pink petals and shimmering golden pollen swirling upward, happy blink, glowing level-up halo, soft storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <circle class="cow-halo" cx="150" cy="155" r="82" fill="none" stroke="#86efac" stroke-width="3" opacity="0.5" />
+        <g class="cow-body">
+          <!-- Body -->
+          <ellipse cx="150" cy="184" rx="46" ry="34" fill="#fef9ef" />
+          <ellipse cx="132" cy="180" rx="14" ry="11" fill="#86efac" opacity="0.85" />
+          <ellipse cx="170" cy="190" rx="12" ry="9" fill="#86efac" opacity="0.85" />
+          <!-- Legs -->
+          <rect x="124" y="206" width="11" height="22" rx="5" fill="#bbf7d0" />
+          <rect x="165" y="206" width="11" height="22" rx="5" fill="#bbf7d0" />
+          <!-- Head -->
+          <circle cx="150" cy="136" r="33" fill="#fef9ef" />
+          <!-- Ears & Horns -->
+          <ellipse cx="114" cy="128" rx="10" ry="6" fill="#86efac" />
+          <ellipse cx="186" cy="128" rx="10" ry="6" fill="#86efac" />
+          <path d="M128 108 Q124 94 134 98" fill="none" stroke="#fde68a" stroke-width="6" stroke-linecap="round" />
+          <path d="M172 108 Q176 94 166 98" fill="none" stroke="#fde68a" stroke-width="6" stroke-linecap="round" />
+          <!-- Flower Crown -->
+          <circle cx="136" cy="105" r="7" fill="#f9a8d4" />
+          <circle cx="150" cy="101" r="8" fill="#fbcfe8" />
+          <circle cx="164" cy="105" r="7" fill="#f472b6" />
+          <circle cx="150" cy="101" r="3" fill="#fde047" />
+          <!-- Snout & Happy Eyes -->
+          <ellipse cx="150" cy="148" rx="18" ry="11" fill="#fbcfe8" />
+          <path d="M134 132 Q139 127 144 132" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M156 132 Q161 127 166 132" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+        <!-- Petals & Pollen -->
+        <ellipse class="petal p1" style="--tx: -35px" cx="115" cy="190" rx="6" ry="3.5" fill="#f472b6" />
+        <ellipse class="petal p2" style="--tx: 35px" cx="185" cy="190" rx="6" ry="3.5" fill="#f9a8d4" />
+        <circle class="petal p3" style="--tx: -20px" cx="130" cy="175" r="3.5" fill="#fde047" />
+        <circle class="petal p4" style="--tx: 25px" cx="170" cy="175" r="3.5" fill="#fde047" />
+      </svg>
+    `,
+  },
+  {
+    id: "03",
+    name: "03. Song Tử — Cặp cáo xanh",
+    tag: "1:1 • 3s Loop",
+    action: "Chạy vòng tròn, bật nhảy chạm tay vào ngôi sao phát sáng bùng bụi sao.",
+    prompt:
+      "Two cute pastel watercolor light-blue twin foxes circling playfully and leaping to touch paws together on a glowing golden star, bursting into radiant starlight and twinkling confetti, joyful celebratory motion, soft storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Center Star -->
+        <polygon class="gemini-star" points="150,92 157,108 174,110 161,121 165,138 150,129 135,138 139,121 126,110 143,108" fill="#fde047" />
+        <!-- Left Fox -->
+        <g class="fox-left">
+          <ellipse cx="105" cy="192" rx="26" ry="22" fill="#7dd3fc" />
+          <circle cx="105" cy="158" r="22" fill="#bae6fd" />
+          <polygon points="88,142 94,118 104,138" fill="#38bdf8" />
+          <polygon points="108,138 118,118 122,142" fill="#38bdf8" />
+          <circle cx="99" cy="158" r="3" fill="#0f172a" />
+          <circle cx="112" cy="158" r="3" fill="#0f172a" />
+          <circle cx="126" cy="172" r="6" fill="#e0f2fe" />
+        </g>
+        <!-- Right Fox -->
+        <g class="fox-right">
+          <ellipse cx="195" cy="192" rx="26" ry="22" fill="#7dd3fc" />
+          <circle cx="195" cy="158" r="22" fill="#bae6fd" />
+          <polygon points="178,142 182,118 192,138" fill="#38bdf8" />
+          <polygon points="196,138 206,118 212,142" fill="#38bdf8" />
+          <circle cx="188" cy="158" r="3" fill="#0f172a" />
+          <circle cx="201" cy="158" r="3" fill="#0f172a" />
+          <circle cx="174" cy="172" r="6" fill="#e0f2fe" />
+        </g>
+      </svg>
+    `,
+  },
+  {
+    id: "04",
+    name: "04. Cự Giải — Cua vỏ trăng",
+    tag: "1:1 • 3s Loop",
+    action: "Nâng càng bảo vệ, trăng khuyết trên mai tỏa sáng và thổi chùm bong bóng.",
+    prompt:
+      "Cute pastel watercolor iridescent crab with a glowing crescent moon on its shell raising both claws in a celebratory pose, crescent moon shining brightly while releasing floating pearlescent bubbles and silver stardust upward, soft storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="crabShell" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c4b5fd" />
+            <stop offset="50%" stop-color="#93c5fd" />
+            <stop offset="100%" stop-color="#fbcfe8" />
+          </linearGradient>
+        </defs>
+        <g class="crab-body">
+          <!-- Claws -->
+          <circle cx="96" cy="136" r="16" fill="#a5b4fc" />
+          <circle cx="204" cy="136" r="16" fill="#a5b4fc" />
+          <!-- Shell -->
+          <ellipse cx="150" cy="174" rx="52" ry="38" fill="url(#crabShell)" />
+          <!-- Glowing Crescent Moon on Shell -->
+          <path class="crab-moon" d="M156 146 A16 16 0 1 0 156 174 A12 12 0 1 1 156 146 Z" fill="#fef08a" />
+          <!-- Eyes -->
+          <circle cx="132" cy="140" r="6" fill="#ffffff" />
+          <circle cx="168" cy="140" r="6" fill="#ffffff" />
+          <circle cx="132" cy="140" r="3" fill="#0f172a" />
+          <circle cx="168" cy="140" r="3" fill="#0f172a" />
+          <!-- Legs -->
+          <path d="M106 190 L88 206 M118 200 L104 218 M194 190 L212 206 M182 200 L196 218" stroke="#93c5fd" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <!-- Pearlescent Bubbles -->
+        <circle class="bubble b1" cx="130" cy="120" r="7" fill="none" stroke="#e0f2fe" stroke-width="2" />
+        <circle class="bubble b2" cx="165" cy="115" r="5" fill="none" stroke="#fbcfe8" stroke-width="2" />
+        <circle class="bubble b3" cx="148" cy="105" r="9" fill="none" stroke="#c7d2fe" stroke-width="2" />
+        <circle class="bubble b4" cx="180" cy="125" r="4" fill="#e2e8f0" />
+      </svg>
+    `,
+  },
+  {
+    id: "05",
+    name: "05. Sư Tử — Sư tử vương miện",
+    tag: "1:1 • 3s Loop",
+    action: "Ngồi kiêu hãnh, gầm nhẹ vẫy chân khi mặt trời sau lưng lóe tia sáng.",
+    prompt:
+      "Cute pastel watercolor golden lion cub wearing a crown proudly sitting up, adorable mini roar waving one paw while a glowing sun behind it flares with radiant golden rays and rising level-up sparkles, crown gleaming, soft storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <g class="lion-sun">
+          <circle cx="150" cy="150" r="66" fill="#fbbf24" opacity="0.22" />
+          <circle cx="150" cy="150" r="88" fill="none" stroke="#fcd34d" stroke-width="4" stroke-dasharray="14 14" opacity="0.7" />
+        </g>
+        <g class="lion-body">
+          <!-- Mane -->
+          <circle cx="150" cy="136" r="42" fill="#f59e0b" />
+          <!-- Body -->
+          <ellipse cx="150" cy="190" rx="34" ry="30" fill="#fde68a" />
+          <!-- Waving Paw -->
+          <ellipse class="lion-paw" cx="186" cy="178" rx="10" ry="16" fill="#fcd34d" />
+          <!-- Head -->
+          <circle cx="150" cy="136" r="28" fill="#fef08a" />
+          <!-- Crown -->
+          <polygon points="132,110 138,90 150,104 162,90 168,110" fill="#fbbf24" stroke="#b45309" stroke-width="2" />
+          <!-- Face -->
+          <circle cx="140" cy="134" r="3.5" fill="#1e293b" />
+          <circle cx="160" cy="134" r="3.5" fill="#1e293b" />
+          <circle cx="150" cy="144" r="4" fill="#92400e" />
+        </g>
+      </svg>
+    `,
+  },
+  {
+    id: "06",
+    name: "06. Xử Nữ — Hươu trắng",
+    tag: "1:1 • 3s Loop",
+    action: "Bước thanh lịch, cúi chào; nhánh lúa mì rắc hạt sáng và lá trắng.",
+    prompt:
+      "Cute pastel watercolor delicate white fawn stepping gracefully and bowing its head, golden wheat stalks behind it swaying and releasing a gentle fountain of shimmering golden dust and glowing white leaves, soft magical aura, storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Golden Wheat -->
+        <path class="wheat-left" d="M90 215 Q75 155 100 105" fill="none" stroke="#fcd34d" stroke-width="5" stroke-linecap="round" />
+        <path class="wheat-right" d="M210 215 Q225 155 200 105" fill="none" stroke="#fcd34d" stroke-width="5" stroke-linecap="round" />
+        <g class="fawn-body">
+          <!-- Body -->
+          <ellipse cx="150" cy="186" rx="40" ry="26" fill="#f8fafc" />
+          <!-- Legs -->
+          <rect x="122" y="202" width="7" height="28" rx="3.5" fill="#e2e8f0" />
+          <rect x="171" y="202" width="7" height="28" rx="3.5" fill="#e2e8f0" />
+          <!-- Neck & Head -->
+          <rect x="140" y="138" width="20" height="34" rx="10" fill="#f8fafc" />
+          <ellipse cx="150" cy="130" rx="24" ry="19" fill="#ffffff" />
+          <!-- Ears -->
+          <ellipse cx="128" cy="116" rx="10" ry="5" fill="#e2e8f0" transform="rotate(-25 128 116)" />
+          <ellipse cx="172" cy="116" rx="10" ry="5" fill="#e2e8f0" transform="rotate(25 172 116)" />
+          <!-- Eyes & Spots -->
+          <circle cx="142" cy="130" r="3" fill="#1e293b" />
+          <circle cx="158" cy="130" r="3" fill="#1e293b" />
+          <circle cx="136" cy="180" r="4" fill="#fde68a" opacity="0.8" />
+          <circle cx="154" cy="186" r="3" fill="#fde68a" opacity="0.8" />
+        </g>
+        <!-- Shimmering Dust -->
+        <circle class="virgo-dust d1" cx="110" cy="150" r="4" fill="#fef08a" />
+        <circle class="virgo-dust d2" cx="190" cy="145" r="4.5" fill="#ffffff" />
+        <circle class="virgo-dust d3" cx="150" cy="110" r="3.5" fill="#fde047" />
+      </svg>
+    `,
+  },
+  {
+    id: "07",
+    name: "07. Thiên Bình — Bồ câu mang cân",
+    tag: "1:1 • 3s Loop",
+    action: "Sải cánh bay êm, cân vàng nghiêng nhẹ rồi sáng bừng ở vị trí thăng bằng.",
+    prompt:
+      "Cute pastel watercolor white-and-pink dove flapping wings smoothly in mid-air while carrying golden balance scales, scales tipping gently then locking into glowing balanced harmony with a burst of soft pink feathers and golden sparkles, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <g class="dove-body">
+          <!-- Wings -->
+          <ellipse class="wing-l" cx="106" cy="126" rx="34" ry="15" fill="#fce7f3" />
+          <ellipse class="wing-r" cx="194" cy="126" rx="34" ry="15" fill="#fce7f3" />
+          <!-- Body & Head -->
+          <ellipse cx="150" cy="134" rx="28" ry="20" fill="#ffffff" />
+          <circle cx="150" cy="108" r="16" fill="#ffffff" />
+          <polygon points="145,112 155,112 150,120" fill="#fbbf24" />
+          <circle cx="144" cy="106" r="2.5" fill="#1e293b" />
+          <circle cx="156" cy="106" r="2.5" fill="#1e293b" />
+        </g>
+        <!-- Balance Scales -->
+        <g class="scale-beam">
+          <line x1="150" y1="152" x2="150" y2="178" stroke="#fbbf24" stroke-width="3" />
+          <line x1="100" y1="178" x2="200" y2="178" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
+          <path d="M90 202 Q100 218 110 202 Z" fill="#fde047" />
+          <path d="M190 202 Q200 218 210 202 Z" fill="#fde047" />
+          <line x1="100" y1="178" x2="100" y2="202" stroke="#fcd34d" stroke-width="2" />
+          <line x1="200" y1="178" x2="200" y2="202" stroke="#fcd34d" stroke-width="2" />
+        </g>
+      </svg>
+    `,
+  },
+  {
+    id: "08",
+    name: "08. Bọ Cạp — Bọ cạp đêm",
+    tag: "1:1 • 3s Loop",
+    action: "Khép càng dứt khoát, uốn cong đuôi lóe tia sáng tím-vàng sắc sảo.",
+    prompt:
+      "Cute pastel-dark watercolor deep plum scorpion snapping claws sharply and curling its tail upward, glowing tip igniting a flash of violet-and-gold magical sparks and rising crescent motes, mysterious level-up aura, storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <g class="scorp-body">
+          <!-- Tail -->
+          <path class="scorp-tail" d="M168 176 C215 170, 215 100, 165 102" fill="none" stroke="#6b21a8" stroke-width="14" stroke-linecap="round" />
+          <circle cx="164" cy="102" r="7" fill="#fbbf24" />
+          <!-- Claws -->
+          <circle cx="102" cy="148" r="14" fill="#9333ea" />
+          <circle cx="130" cy="140" r="12" fill="#a855f7" />
+          <!-- Body -->
+          <ellipse cx="148" cy="182" rx="34" ry="22" fill="#581c87" />
+          <!-- Cute Eyes -->
+          <circle cx="132" cy="176" r="3.5" fill="#fef08a" />
+          <circle cx="146" cy="176" r="3.5" fill="#fef08a" />
+        </g>
+        <!-- Violet & Gold Sparks -->
+        <circle class="scorp-spark sc1" cx="164" cy="96" r="5" fill="#e879f9" />
+        <circle class="scorp-spark sc2" cx="148" cy="90" r="4" fill="#fde047" />
+        <circle class="scorp-spark sc3" cx="180" cy="94" r="4.5" fill="#c084fc" />
+      </svg>
+    `,
+  },
+  {
+    id: "09",
+    name: "09. Nhân Mã — Cung thủ",
+    tag: "1:1 • 3s Loop",
+    action: "Phi nước đại ngắn, chồm chân kéo cung bắn mũi tên ánh sáng vút lên.",
+    prompt:
+      "Cute pastel watercolor golden centaur archer prancing briefly, rearing up slightly to draw a glowing golden bow and firing a sparkling arrow of light diagonally upward, trailing starlight and celebratory dust, soft storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <g class="sag-body">
+          <!-- Horse Body -->
+          <ellipse cx="136" cy="194" rx="38" ry="22" fill="#fcd34d" />
+          <rect x="108" y="206" width="8" height="24" rx="4" fill="#f59e0b" />
+          <rect x="154" y="206" width="8" height="24" rx="4" fill="#f59e0b" />
+          <!-- Upper Torso & Head -->
+          <rect x="132" y="142" width="22" height="34" rx="10" fill="#fef3c7" />
+          <circle cx="144" cy="126" r="20" fill="#fef3c7" />
+          <circle cx="150" cy="124" r="3" fill="#1e293b" />
+          <!-- Golden Bow -->
+          <path d="M164 114 Q192 140 164 168" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" />
+          <line x1="164" y1="114" x2="164" y2="168" stroke="#fef08a" stroke-width="2" />
+        </g>
+        <!-- Glowing Arrow -->
+        <g class="sag-arrow">
+          <line x1="166" y1="140" x2="210" y2="96" stroke="#fde047" stroke-width="4" stroke-linecap="round" />
+          <polygon points="214,92 200,94 212,106" fill="#ffffff" />
+          <circle cx="182" cy="124" r="4" fill="#fef08a" />
+        </g>
+      </svg>
+    `,
+  },
+  {
+    id: "10",
+    name: "10. Ma Kết — Dê biển",
+    tag: "1:1 • 3s Loop",
+    action: "Vẫy mạnh đuôi cá làm tung sóng nước ngọc và giọt sáng lấp lánh.",
+    prompt:
+      "Cute pastel watercolor sea-goat with cream horns and teal mermaid tail splashing out of shimmering waves, flicking its tail powerfully to send glowing aqua water droplets and golden sparkles bursting upward, proud level-up pose, storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shimmering Wave -->
+        <path d="M70 218 Q110 198 150 214 T230 214" fill="none" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round" opacity="0.6" />
+        <g class="cap-body">
+          <!-- Mermaid Tail -->
+          <path class="cap-tail" d="M158 186 Q200 190 212 156 Q226 164 218 186 Q204 212 158 202 Z" fill="#2dd4bf" />
+          <!-- Body & Head -->
+          <ellipse cx="136" cy="184" rx="34" ry="26" fill="#fef9ef" />
+          <circle cx="126" cy="138" r="24" fill="#fef9ef" />
+          <!-- Cream Horns -->
+          <path d="M114 118 Q104 92 122 96" fill="none" stroke="#fde68a" stroke-width="6" stroke-linecap="round" />
+          <path d="M136 118 Q146 92 128 96" fill="none" stroke="#fde68a" stroke-width="6" stroke-linecap="round" />
+          <circle cx="118" cy="138" r="3" fill="#0f172a" />
+          <circle cx="134" cy="138" r="3" fill="#0f172a" />
+        </g>
+        <!-- Water Droplets & Sparkles -->
+        <circle class="cap-drop cd1" cx="188" cy="148" r="5" fill="#5eead4" />
+        <circle class="cap-drop cd2" cx="208" cy="136" r="4" fill="#fde047" />
+        <circle class="cap-drop cd3" cx="168" cy="130" r="4.5" fill="#99f6e4" />
+      </svg>
+    `,
+  },
+  {
+    id: "11",
+    name: "11. Bảo Bình — Mây giữ bình",
+    tag: "1:1 • 3s Loop",
+    action: "Bay lơ lửng, nghiêng bình đổ dòng nước óng ánh xoáy lên thành đài phun.",
+    prompt:
+      "Cute pastel watercolor smiling fluffy cloud sprite floating gently and tilting an ornate amphora, pouring a cascading swirl of shimmering iridescent water and glowing star droplets that spiral upward like a fountain, soft storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <g class="aqua-cloud">
+          <!-- Fluffy Cloud Sprite -->
+          <circle cx="124" cy="148" r="28" fill="#e0f2fe" />
+          <circle cx="154" cy="136" r="34" fill="#f0f9ff" />
+          <circle cx="182" cy="150" r="26" fill="#e0f2fe" />
+          <rect x="116" y="148" width="72" height="28" rx="14" fill="#f0f9ff" />
+          <!-- Cute Face -->
+          <circle cx="140" cy="144" r="3.5" fill="#0f172a" />
+          <circle cx="164" cy="144" r="3.5" fill="#0f172a" />
+          <path d="M148 152 Q152 157 156 152" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Ornate Amphora -->
+          <g class="aqua-jar">
+            <ellipse cx="176" cy="186" rx="16" ry="20" fill="#a5b4fc" />
+            <rect x="170" y="160" width="12" height="10" rx="3" fill="#c4b5fd" />
+          </g>
+        </g>
+        <!-- Iridescent Fountain Droplets -->
+        <circle class="aqua-stream as1" cx="192" cy="166" r="5" fill="#7dd3fc" />
+        <circle class="aqua-stream as2" cx="204" cy="154" r="4" fill="#fde047" />
+        <circle class="aqua-stream as3" cx="186" cy="146" r="4.5" fill="#c4b5fd" />
+      </svg>
+    `,
+  },
+  {
+    id: "12",
+    name: "12. Song Ngư — Cặp cá",
+    tag: "1:1 • 3s Loop",
+    action: "Hai chú cá tím và xanh ngọc bơi vòng âm dương tạo dải bong bóng ngọc.",
+    prompt:
+      "Two cute pastel watercolor fish, one lavender and one aqua, gracefully chasing each other in a glowing yin-yang circle, accelerating briefly to release a swirling ring of luminous bubbles, pearl mist, and golden sparkles, soft storybook illustration style, centered composition, seamless 3-second looping animation, clean dark backdrop.",
+    svg: `
+      <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <circle class="pisces-bubble" cx="150" cy="150" r="76" fill="none" stroke="#99f6e4" stroke-width="2.5" stroke-dasharray="10 14" />
+        <g class="pisces-ring">
+          <!-- Lavender Fish (Top) -->
+          <ellipse cx="150" cy="96" rx="26" ry="15" fill="#c4b5fd" />
+          <polygon points="122,96 104,84 104,108" fill="#a78bfa" />
+          <circle cx="164" cy="94" r="3" fill="#0f172a" />
+          <!-- Aqua Fish (Bottom) -->
+          <ellipse cx="150" cy="204" rx="26" ry="15" fill="#5eead4" />
+          <polygon points="178,204 196,192 196,216" fill="#2dd4bf" />
+          <circle cx="136" cy="202" r="3" fill="#0f172a" />
+          <!-- Luminous Pearls -->
+          <circle cx="96" cy="150" r="5" fill="#fef08a" />
+          <circle cx="204" cy="150" r="5" fill="#e0f2fe" />
+        </g>
+      </svg>
+    `,
+  },
+];
+
+const grid = document.getElementById("mascotGrid");
+const togglePlayBtn = document.getElementById("togglePlayBtn");
+const playIcon = document.getElementById("playIcon");
+const playLabel = document.getElementById("playLabel");
+const syncLoopBtn = document.getElementById("syncLoopBtn");
+const toggleBgBtn = document.getElementById("toggleBgBtn");
+const filterTabs = document.getElementById("filterTabs");
+const loopStatus = document.getElementById("loopStatus");
+const toast = document.getElementById("toast");
+
+const spotlightModal = document.getElementById("spotlightModal");
+const modalBackdrop = document.getElementById("modalBackdrop");
+const closeModalBtn = document.getElementById("closeModalBtn");
+const modalStage = document.getElementById("modalStage");
+const modalBadge = document.getElementById("modalBadge");
+const modalSvgWrap = document.getElementById("modalSvgWrap");
+const modalGroup = document.getElementById("modalGroup");
+const modalTitle = document.getElementById("modalTitle");
+const modalAction = document.getElementById("modalAction");
+const modalPrompt = document.getElementById("modalPrompt");
+const modalCopyBtn = document.getElementById("modalCopyBtn");
+const modalSyncBtn = document.getElementById("modalSyncBtn");
+
+let isPlaying = true;
+let isCheckerboard = false;
+let activeGroup = "all";
+let toastTimer = null;
+let activeMascot = null;
+
+function getGroupInfo(id) {
+  const num = Number(id);
+  if (num <= 4) return { key: "hyd", label: "Hyd" };
+  if (num <= 8) return { key: "helium", label: "Helium" };
+  return { key: "neon", label: "Neon" };
+}
+
+function scopeSvgIds(svgMarkup, suffix) {
+  return svgMarkup
+    .replace(/\bid="([^"]+)"/g, `id="$1-${suffix}"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#$1-${suffix})`);
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+}
+
+async function copyPrompt(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+    showToast("Đã sao chép prompt!");
+  } catch {
+    showToast("Không thể sao chép tự động");
+  }
+}
+
+function syncAnimations(silent = false) {
+  const targets = document.querySelectorAll(".loop-bar-fill, .mascot-svg *");
+  targets.forEach((el) => {
+    el.style.animation = "none";
+  });
+  void document.body.offsetHeight;
+  targets.forEach((el) => {
+    el.style.animation = "";
+  });
+  if (!silent) {
+    showToast("Đã đồng bộ toàn bộ về 0.0s!");
+  }
+}
+
+function updateLoopStatus() {
+  const count =
+    activeGroup === "all"
+      ? MASCOTS.length
+      : MASCOTS.filter((m) => getGroupInfo(m.id).key === activeGroup).length;
+  loopStatus.textContent = `${isPlaying ? "Đang chạy" : "Đang tạm dừng"} • ${count} linh thú • Chu kỳ 3.0s đồng bộ`;
+}
+
+function togglePlay() {
+  isPlaying = !isPlaying;
+  document.body.classList.toggle("paused", !isPlaying);
+  playIcon.textContent = isPlaying ? "❚❚" : "▶";
+  playLabel.textContent = isPlaying ? "Tạm dừng" : "Tiếp tục";
+  updateLoopStatus();
+}
+
+function openSpotlight(mascot) {
+  activeMascot = mascot;
+  const group = getGroupInfo(mascot.id);
+  modalBadge.textContent = mascot.tag;
+  modalGroup.textContent = group.label;
+  modalGroup.className = `group-pill ${group.key}`;
+  modalTitle.textContent = mascot.name;
+  modalAction.textContent = mascot.action;
+  modalPrompt.textContent = mascot.prompt;
+  modalSvgWrap.innerHTML = scopeSvgIds(mascot.svg, `modal-${mascot.id}`);
+  modalStage.classList.toggle("checkerboard", isCheckerboard);
+  spotlightModal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeSpotlight() {
+  spotlightModal.hidden = true;
+  document.body.style.overflow = "";
+  activeMascot = null;
+}
+
+function renderCards() {
+  const visible =
+    activeGroup === "all"
+      ? MASCOTS
+      : MASCOTS.filter((m) => getGroupInfo(m.id).key === activeGroup);
+
+  grid.innerHTML = visible
+    .map((m) => {
+      const group = getGroupInfo(m.id);
+      return `
+    <article class="card" data-group="${group.key}">
+      <div class="stage-wrap ${isCheckerboard ? "checkerboard" : ""}" role="button" tabindex="0" data-open-id="${m.id}" aria-label="Phóng to ${m.name}">
+        <span class="stage-badge">${m.tag}</span>
+        ${scopeSvgIds(m.svg, `card-${m.id}`)}
+        <div class="loop-bar"><div class="loop-bar-fill"></div></div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">
+          <h2>${m.name}</h2>
+          <span class="group-pill ${group.key}">${group.label}</span>
+        </div>
+        <p class="action-desc">${m.action}</p>
+        <div class="prompt-box">${m.prompt}</div>
+        <button class="btn btn-ghost copy-btn" type="button" data-id="${m.id}">
+          Sao chép Prompt
+        </button>
+      </div>
+    </article>
+  `;
+    })
+    .join("");
+
+  grid.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mascot = MASCOTS.find((m) => m.id === btn.dataset.id);
+      if (mascot) copyPrompt(mascot.prompt);
+    });
+  });
+
+  grid.querySelectorAll(".stage-wrap[data-open-id]").forEach((stage) => {
+    const open = () => {
+      const mascot = MASCOTS.find((m) => m.id === stage.dataset.openId);
+      if (mascot) openSpotlight(mascot);
+    };
+    stage.addEventListener("click", open);
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+
+  updateLoopStatus();
+}
+
+togglePlayBtn.addEventListener("click", togglePlay);
+syncLoopBtn.addEventListener("click", () => syncAnimations(false));
+
+toggleBgBtn.addEventListener("click", () => {
+  isCheckerboard = !isCheckerboard;
+  document.querySelectorAll(".stage-wrap").forEach((el) => {
+    el.classList.toggle("checkerboard", isCheckerboard);
+  });
+  toggleBgBtn.textContent = isCheckerboard
+    ? "Nền: Caro (Tách nền)"
+    : "Nền: Tối (Tách nền)";
+});
+
+filterTabs.querySelectorAll(".tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    activeGroup = tab.dataset.group;
+    filterTabs.querySelectorAll(".tab").forEach((t) => {
+      t.classList.toggle("active", t === tab);
+    });
+    renderCards();
+    if (isPlaying) syncAnimations(true);
+  });
+});
+
+modalBackdrop.addEventListener("click", closeSpotlight);
+closeModalBtn.addEventListener("click", closeSpotlight);
+modalCopyBtn.addEventListener("click", () => {
+  if (activeMascot) copyPrompt(activeMascot.prompt);
+});
+modalSyncBtn.addEventListener("click", () => syncAnimations(false));
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !spotlightModal.hidden) {
+    closeSpotlight();
+  } else if (
+    e.code === "Space" &&
+    e.target.tagName !== "BUTTON" &&
+    e.target.tagName !== "INPUT" &&
+    e.target.tagName !== "TEXTAREA"
+  ) {
+    e.preventDefault();
+    togglePlay();
+  }
+});
+
+renderCards();
+
+</script>
+</body>
+</html>
